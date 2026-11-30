@@ -111,7 +111,7 @@ The chart displays segments in a semicircle, useful for showing composition or p
 <span>  cvec <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  factor_order <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  crop <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">10</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="op">-</span><span class="fl">8</span><span class="op">)</span>,</span>
+<span>  crop <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0</span><span class="op">)</span>,</span>
 <span>  ptheme <span class="op">=</span> <span class="fu"><a href="WJP_theme.html">WJP_theme</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  show_legend <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -152,7 +152,7 @@ inside the segments. Default is <code>NULL</code> (no labels).</p></dd>
 
 <dt id="arg-crop">crop<a class="anchor" aria-label="anchor" href="#arg-crop"></a></dt>
 <dd><p>Numeric vector with the space to crop from the Top, Right, Bottom, and
-Left margins, respectively. Default is <code>c(-10, 0, 0, -8)</code>.</p></dd>
+Left margins, respectively. Default is <code>c(0, 0, 0, 0)</code>.</p></dd>
 
 
 <dt id="arg-ptheme">ptheme<a class="anchor" aria-label="anchor" href="#arg-ptheme"></a></dt>
@@ -175,6 +175,14 @@ in <code>target</code>, and an optional display text in <code>labels</code>. Val
 so the segments span the semicircle, and labels are hidden automatically
 for segments that are too small to hold them (below 5% of the total).
 Use <code>factor_order</code> to control the drawing order of the segments.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="example-charts">Example charts<a class="anchor" aria-label="anchor" href="#example-charts"></a></h2>
+
+
+<p>This front-facing semicircular gauge preserves the category order and uses
+WJP colors and typography.</p>
+<p><img src="figures/wjp_gauge_forward.png" style="width:100%" alt="Upright semicircular WJP-style gauge chart with four labeled segments."></p>
     </div>
 
     <div class="section level2">

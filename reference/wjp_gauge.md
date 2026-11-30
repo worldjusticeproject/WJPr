@@ -16,7 +16,7 @@ wjp_gauge(
   cvec = NULL,
   factor_order = NULL,
   labels = NULL,
-  crop = c(-10, 0, 0, -8),
+  crop = c(0, 0, 0, 0),
   ptheme = WJP_theme(),
   show_legend = FALSE
 )
@@ -57,7 +57,7 @@ wjp_gauge(
 - crop:
 
   Numeric vector with the space to crop from the Top, Right, Bottom, and
-  Left margins, respectively. Default is `c(-10, 0, 0, -8)`.
+  Left margins, respectively. Default is `c(0, 0, 0, 0)`.
 
 - ptheme:
 
@@ -81,6 +81,14 @@ rescaled so the segments span the semicircle, and labels are hidden
 automatically for segments that are too small to hold them (below 5% of
 the total). Use `factor_order` to control the drawing order of the
 segments.
+
+## Example charts
+
+This front-facing semicircular gauge preserves the category order and
+uses WJP colors and typography.
+
+![Upright semicircular WJP-style gauge chart with four labeled
+segments.](figures/wjp_gauge_forward.png)
 
 ## Examples
 

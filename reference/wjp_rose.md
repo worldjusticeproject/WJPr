@@ -76,6 +76,14 @@ chart in `labels`. By default petals are ordered by value; pass an
 `order` column for a custom arrangement. Labels support HTML/markdown
 formatting when the ggtext package is installed.
 
+## Example charts
+
+The rose chart below keeps the same nine-segment layout, colors, and
+values, with readable labels in place of survey variable codes.
+
+![Nine-segment WJP-style rose chart with plain-language labels for
+confidence in justice system attributes.](figures/wjp_rose_justice.png)
+
 ## Examples
 
 ``` r
@@ -85,7 +93,7 @@ library(tidyr)
 # Always load the WJP fonts
 wjp_fonts()
 
-# Opinions about authorities as a single-unit profile
+# Confidence in attributes of the criminal justice system
 data4rose <- WJPr::gpp %>%
   select(starts_with("q49")) %>%
   mutate(
@@ -94,7 +102,19 @@ data4rose <- WJPr::gpp %>%
   ) %>%
   summarise(across(starts_with("q49"), \(x) mean(x, na.rm = TRUE) * 100)) %>%
   pivot_longer(everything(), names_to = "category", values_to = "percentage") %>%
-  mutate(axis_label = category)
+  mutate(
+    axis_label = case_when(
+      category == "q49a"    ~ "Reliable",
+      category == "q49b_G1" ~ "Accessible",
+      category == "q49b_G2" ~ "Channels",
+      category == "q49c_G1" ~ "Consistent",
+      category == "q49c_G2" ~ "Stable",
+      category == "q49d_G1" ~ "Efficient",
+      category == "q49d_G2" ~ "Fast",
+      category == "q49e_G1" ~ "Effective",
+      category == "q49e_G2" ~ "Trustworthy"
+    )
+  )
 
 wjp_rose(
   data4rose,

@@ -174,6 +174,14 @@ chart in <code>labels</code>. By default petals are ordered by value; pass an
 <code>order</code> column for a custom arrangement. Labels support HTML/markdown
 formatting when the ggtext package is installed.</p>
     </div>
+    <div class="section level2">
+    <h2 id="example-charts">Example charts<a class="anchor" aria-label="anchor" href="#example-charts"></a></h2>
+
+
+<p>The rose chart below keeps the same nine-segment layout, colors, and values,
+with readable labels in place of survey variable codes.</p>
+<p><img src="figures/wjp_rose_justice.png" style="width:100%" alt="Nine-segment WJP-style rose chart with plain-language labels for confidence in justice system attributes."></p>
+    </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
@@ -183,7 +191,7 @@ formatting when the ggtext package is installed.</p>
 <span class="r-in"><span><span class="co"># Always load the WJP fonts</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="wjp_fonts.html">wjp_fonts</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Opinions about authorities as a single-unit profile</span></span></span>
+<span class="r-in"><span><span class="co"># Confidence in attributes of the criminal justice system</span></span></span>
 <span class="r-in"><span><span class="va">data4rose</span> <span class="op">&lt;-</span> <span class="fu">WJPr</span><span class="fu">::</span><span class="va"><a href="gpp.html">gpp</a></span> <span class="op"><a href="pipe.html">%&gt;%</a></span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html" class="external-link">starts_with</a></span><span class="op">(</span><span class="st">"q49"</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="pipe.html">%&gt;%</a></span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span></span>
@@ -192,7 +200,19 @@ formatting when the ggtext package is installed.</p>
 <span class="r-in"><span>  <span class="op">)</span> <span class="op"><a href="pipe.html">%&gt;%</a></span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/across.html" class="external-link">across</a></span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html" class="external-link">starts_with</a></span><span class="op">(</span><span class="st">"q49"</span><span class="op">)</span>, \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">x</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="pipe.html">%&gt;%</a></span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html" class="external-link">pivot_longer</a></span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/everything.html" class="external-link">everything</a></span><span class="op">(</span><span class="op">)</span>, names_to <span class="op">=</span> <span class="st">"category"</span>, values_to <span class="op">=</span> <span class="st">"percentage"</span><span class="op">)</span> <span class="op"><a href="pipe.html">%&gt;%</a></span></span></span>
-<span class="r-in"><span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>axis_label <span class="op">=</span> <span class="va">category</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>    axis_label <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/case-and-replace-when.html" class="external-link">case_when</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>      <span class="va">category</span> <span class="op">==</span> <span class="st">"q49a"</span>    <span class="op">~</span> <span class="st">"Reliable"</span>,</span></span>
+<span class="r-in"><span>      <span class="va">category</span> <span class="op">==</span> <span class="st">"q49b_G1"</span> <span class="op">~</span> <span class="st">"Accessible"</span>,</span></span>
+<span class="r-in"><span>      <span class="va">category</span> <span class="op">==</span> <span class="st">"q49b_G2"</span> <span class="op">~</span> <span class="st">"Channels"</span>,</span></span>
+<span class="r-in"><span>      <span class="va">category</span> <span class="op">==</span> <span class="st">"q49c_G1"</span> <span class="op">~</span> <span class="st">"Consistent"</span>,</span></span>
+<span class="r-in"><span>      <span class="va">category</span> <span class="op">==</span> <span class="st">"q49c_G2"</span> <span class="op">~</span> <span class="st">"Stable"</span>,</span></span>
+<span class="r-in"><span>      <span class="va">category</span> <span class="op">==</span> <span class="st">"q49d_G1"</span> <span class="op">~</span> <span class="st">"Efficient"</span>,</span></span>
+<span class="r-in"><span>      <span class="va">category</span> <span class="op">==</span> <span class="st">"q49d_G2"</span> <span class="op">~</span> <span class="st">"Fast"</span>,</span></span>
+<span class="r-in"><span>      <span class="va">category</span> <span class="op">==</span> <span class="st">"q49e_G1"</span> <span class="op">~</span> <span class="st">"Effective"</span>,</span></span>
+<span class="r-in"><span>      <span class="va">category</span> <span class="op">==</span> <span class="st">"q49e_G2"</span> <span class="op">~</span> <span class="st">"Trustworthy"</span></span></span>
+<span class="r-in"><span>    <span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">wjp_rose</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  <span class="va">data4rose</span>,</span></span>

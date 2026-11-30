@@ -93,6 +93,20 @@ of the group given by `maincat` (or the first group when `maincat` is
 `NULL`) and support HTML/markdown formatting when the ggtext package is
 installed.
 
+## Example charts
+
+Upright radar chart comparing fictional confidence estimates across
+criminal justice system statements, using WJP colors and typography.
+
+A single-series version with the same dimensions, labeled Country A.
+
+\figurewjp_radar_country_a.pngoptions: style='width:100%' alt='Upright
+WJP-style radar chart showing one series labeled Country A across five
+justice system statements.'
+
+![Upright WJP-style radar chart comparing confidence estimates across
+five justice system statements.](figures/wjp_radar_confidence.png)
+
 ## Examples
 
 ``` r
