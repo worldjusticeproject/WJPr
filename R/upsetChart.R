@@ -137,8 +137,14 @@
 #'     subtitle = "Seven combinations across three service areas · Illustrative data"
 #'   ) +
 #'   ggplot2::theme(
-#'     plot.title = ggplot2::element_text(size = 18, face = "bold"),
-#'     plot.subtitle = ggplot2::element_text(size = 10, colour = "#555659"),
+#'     plot.title = ggplot2::element_text(
+#'       size = 18, face = "bold", hjust = 0,
+#'       margin = ggplot2::margin(l = 40, unit = "pt")
+#'     ),
+#'     plot.subtitle = ggplot2::element_text(
+#'       size = 10, colour = "#555659", hjust = 0,
+#'       margin = ggplot2::margin(l = 40, unit = "pt")
+#'     ),
 #'     plot.title.position = "plot",
 #'     plot.margin = ggplot2::margin(t = 6, unit = "pt")
 #'   )
