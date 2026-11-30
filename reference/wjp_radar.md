@@ -101,6 +101,12 @@ typography.
 ![Upright WJP-style radar chart showing one series labeled Country A
 across five justice system statements.](figures/wjp_radar_country_a.png)
 
+Two-series radar chart comparing Country A and Country B.
+
+![Upright WJP-style radar chart comparing two series labeled Country A
+and Country B across five justice system
+statements.](figures/wjp_radar_confidence.png)
+
 ## Examples
 
 ``` r
