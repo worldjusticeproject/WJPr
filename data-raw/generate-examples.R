@@ -612,13 +612,13 @@ data_upset_sets$text <- paste0(data_upset_sets$size, "%")
 plot_upset <- wjp_upset(
   data_upset, intersections = "combination", sets = data_upset_sets,
   target = "people", labels = "text", set_target = "size", set_labels = "text",
-  bar_color = "#2894AA", dot_colors = c("#1A1A1A", "#DDEEEF"),
-  label_angle = 0, width = 576, height = 432, set_width_ratio = 0.25,
-  bar_ratio = 0.62, label_gap = 8,
+  bar_color = "#482d8b", dot_colors = c("#1A1A1A", "#E5E8E8"),
+  label_angle = 0, width = 576, height = 324, set_width_ratio = 0.25,
+  bar_ratio = 0.50, label_gap = 8,
   y_title = "% reporting each combination"
 )
 
-save_example(plot_upset, "upset", width = 8, height = 5.5)
+save_example(plot_upset, "upset", width = 8, height = 4.5)
 
 # =============================================================================
 # 20. SANKEY DIAGRAM
