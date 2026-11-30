@@ -616,7 +616,16 @@ plot_upset <- wjp_upset(
   label_angle = 0, width = 576, height = 324, set_width_ratio = 0.25,
   bar_ratio = 0.50, label_gap = 8,
   y_title = "% reporting each combination"
-)
+) +
+  ggplot2::labs(
+    title = "Access to justice services",
+    subtitle = "Seven combinations across three service areas · Illustrative data"
+  ) +
+  ggplot2::theme(
+    plot.title = ggplot2::element_text(size = 18, face = "bold"),
+    plot.subtitle = ggplot2::element_text(size = 10, colour = "#555659"),
+    plot.title.position = "plot"
+  )
 
 save_example(plot_upset, "upset", width = 8, height = 4.5)
 
