@@ -273,13 +273,13 @@ wjp_upset(
   labels        = "text",
   set_target    = "size",
   set_labels    = "text",
-  bar_color     = "#2894AA",
-  dot_colors    = c("#1A1A1A", "#DDEEEF"),
+  bar_color     = "#482d8b",
+  dot_colors    = c("#1A1A1A", "#E5E8E8"),
   label_angle   = 0,
   width         = 576,
-  height        = 432,
+  height        = 324,
   set_width_ratio = 0.25,
-  bar_ratio     = 0.62,
+  bar_ratio     = 0.50,
   label_gap     = 8,
   y_title       = "% reporting each combination"
 )
