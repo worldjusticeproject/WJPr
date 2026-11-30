@@ -185,6 +185,14 @@ Column titles are given by \code{headers}. The chart is drawn on a canvas of
 \code{width} by \code{flow_top + flow_height + flow_bottom} points, so \code{\link[=wjp_save]{wjp_save()}}
 writes it at that exact size.
 }
+\section{Example charts}{
+
+Justice outcomes flow from fictional issue types through resolution
+processes to outcomes.
+
+\figure{wjp_sankey_justice_outcomes.png}{options: style='width:100\%' alt='Justice outcomes Sankey showing fictional issue types flowing through resolution processes to outcomes.'}
+}
+
 \examples{
 # Always load the WJP fonts
 wjp_fonts()
@@ -222,7 +230,4 @@ wjp_sankey(
   colors       = c(access = "#575796", no_access = "#A8A8C8", excluded = "#C4C8C8"),
   value_colors = c(excluded = "#7D7DA8")
 )
-
-\figure{wjp_sankey_justice_outcomes.png}{options: style='width:100\%' alt='Justice outcomes Sankey showing fictional issue types flowing through resolution processes to outcomes.'}
-
 }

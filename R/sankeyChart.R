@@ -102,6 +102,12 @@
 #' @return A ggplot object.
 #' @export
 #'
+#' @section Example charts:
+#' Justice outcomes flow from fictional issue types through resolution
+#' processes to outcomes.
+#'
+#' \figure{wjp_sankey_justice_outcomes.png}{options: style='width:100\%' alt='Justice outcomes Sankey showing fictional issue types flowing through resolution processes to outcomes.'}
+#'
 #' @examples
 #' # Always load the WJP fonts
 #' wjp_fonts()
@@ -139,10 +145,6 @@
 #'   colors       = c(access = "#575796", no_access = "#A8A8C8", excluded = "#C4C8C8"),
 #'   value_colors = c(excluded = "#7D7DA8")
 #' )
-#'
-#' \figure{wjp_sankey_justice_outcomes.png}{options: style='width:100\%' alt='Justice outcomes Sankey showing fictional issue types flowing through resolution processes to outcomes.'}
-#'
-#'
 wjp_sankey <- function(data,
                        column,
                        node,
