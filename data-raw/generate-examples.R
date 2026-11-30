@@ -597,16 +597,28 @@ save_example(plot_network, "network", width = 6, height = 5)
 message("19. Generating UpSet example...")
 
 data_upset <- data.frame(
-  combination = c("Assistance + Information", "Assistance", "Information",
-                  "Assistance + Information + Resolution", "Resolution"),
-  value       = c(18.2, 14.5, 9.1, 7.4, 2.2)
+  combination = c("Legal help + Information", "Information", "Legal help",
+                  "Legal help + Resolution", "Information + Resolution",
+                  "Legal help + Information + Resolution", "Resolution"),
+  people = c(26, 18, 15, 12, 9, 7, 5)
 )
-data_upset$text <- paste0(format(data_upset$value, nsmall = 1), "%")
+data_upset$text <- paste0(data_upset$people, "%")
+data_upset_sets <- data.frame(
+  set = c("Legal help", "Information", "Resolution"),
+  size = c(48, 43, 28)
+)
+data_upset_sets$text <- paste0(data_upset_sets$size, "%")
 
-plot_upset <- wjp_upset(data_upset, intersections = "combination", target = "value",
-                        labels = "text", width = 6 * 72, height = 5 * 72)
+plot_upset <- wjp_upset(
+  data_upset, intersections = "combination", sets = data_upset_sets,
+  target = "people", labels = "text", set_target = "size", set_labels = "text",
+  bar_color = "#2894AA", dot_colors = c("#1A1A1A", "#DDEEEF"),
+  label_angle = 0, width = 576, height = 432, set_width_ratio = 0.25,
+  bar_ratio = 0.62, label_gap = 8,
+  y_title = "% reporting each combination"
+)
 
-save_example(plot_upset, "upset", width = 6, height = 5)
+save_example(plot_upset, "upset", width = 8, height = 5.5)
 
 # =============================================================================
 # 20. SANKEY DIAGRAM
