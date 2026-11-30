@@ -140,6 +140,9 @@
 #'   value_colors = c(excluded = "#7D7DA8")
 #' )
 #'
+#' \figure{wjp_sankey_justice_outcomes.png}{options: style='width:100\%' alt='Justice outcomes Sankey showing fictional issue types flowing through resolution processes to outcomes.'}
+#'
+#'
 wjp_sankey <- function(data,
                        column,
                        node,
