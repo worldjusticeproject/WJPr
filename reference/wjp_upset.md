@@ -248,30 +248,40 @@ column, as tall as its value relative to the largest value times
 # Always load the WJP fonts
 wjp_fonts()
 
-# Combinations of unmet needs among people in the justice gap (fictional data)
-needs <- data.frame(
-  combination = c("Assistance + Information", "Assistance", "Information",
-                  "Assistance + Information + Resolution", "Resolution"),
-  value       = c(18.2, 14.5, 9.1, 7.4, 2.2)
+# Access to justice services (fictional data)
+access <- data.frame(
+  combination = c(
+    "Legal help + Information", "Information", "Legal help",
+    "Legal help + Resolution", "Information + Resolution",
+    "Legal help + Information + Resolution", "Resolution"
+  ),
+  people = c(26, 18, 15, 12, 9, 7, 5)
 )
-needs$text <- paste0(format(needs$value, nsmall = 1), "%")
+access$text <- paste0(access$people, "%")
 
-set_sizes <- data.frame(
-  set  = c("Resolution", "Information", "Assistance"),
-  size = c(9.6, 34.7, 40.1)
+access_sets <- data.frame(
+  set  = c("Legal help", "Information", "Resolution"),
+  size = c(48, 43, 28)
 )
-set_sizes$text <- paste0(format(set_sizes$size, nsmall = 1), "%")
+access_sets$text <- paste0(access_sets$size, "%")
 
 wjp_upset(
-  needs,
+  access,
   intersections = "combination",
-  sets          = set_sizes,
-  target        = "value",
+  sets          = access_sets,
+  target        = "people",
   labels        = "text",
   set_target    = "size",
   set_labels    = "text",
-  bar_color     = "#575796",
-  y_title       = "% of people within\nthe justice gap"
+  bar_color     = "#2894AA",
+  dot_colors    = c("#1A1A1A", "#DDEEEF"),
+  label_angle   = 0,
+  width         = 576,
+  height        = 432,
+  set_width_ratio = 0.25,
+  bar_ratio     = 0.62,
+  label_gap     = 8,
+  y_title       = "% reporting each combination"
 )
 
 ```

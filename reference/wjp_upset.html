@@ -351,30 +351,40 @@ its value relative to the largest value times <code>bar_headroom</code>.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Always load the WJP fonts</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="wjp_fonts.html">wjp_fonts</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Combinations of unmet needs among people in the justice gap (fictional data)</span></span></span>
-<span class="r-in"><span><span class="va">needs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>  combination <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Assistance + Information"</span>, <span class="st">"Assistance"</span>, <span class="st">"Information"</span>,</span></span>
-<span class="r-in"><span>                  <span class="st">"Assistance + Information + Resolution"</span>, <span class="st">"Resolution"</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  value       <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">18.2</span>, <span class="fl">14.5</span>, <span class="fl">9.1</span>, <span class="fl">7.4</span>, <span class="fl">2.2</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># Access to justice services (fictional data)</span></span></span>
+<span class="r-in"><span><span class="va">access</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>  combination <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>    <span class="st">"Legal help + Information"</span>, <span class="st">"Information"</span>, <span class="st">"Legal help"</span>,</span></span>
+<span class="r-in"><span>    <span class="st">"Legal help + Resolution"</span>, <span class="st">"Information + Resolution"</span>,</span></span>
+<span class="r-in"><span>    <span class="st">"Legal help + Information + Resolution"</span>, <span class="st">"Resolution"</span></span></span>
+<span class="r-in"><span>  <span class="op">)</span>,</span></span>
+<span class="r-in"><span>  people <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">26</span>, <span class="fl">18</span>, <span class="fl">15</span>, <span class="fl">12</span>, <span class="fl">9</span>, <span class="fl">7</span>, <span class="fl">5</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">needs</span><span class="op">$</span><span class="va">text</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/format.html" class="external-link">format</a></span><span class="op">(</span><span class="va">needs</span><span class="op">$</span><span class="va">value</span>, nsmall <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>, <span class="st">"%"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">access</span><span class="op">$</span><span class="va">text</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">access</span><span class="op">$</span><span class="va">people</span>, <span class="st">"%"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="va">set_sizes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>  set  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Resolution"</span>, <span class="st">"Information"</span>, <span class="st">"Assistance"</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">9.6</span>, <span class="fl">34.7</span>, <span class="fl">40.1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">access_sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>  set  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Legal help"</span>, <span class="st">"Information"</span>, <span class="st">"Resolution"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">48</span>, <span class="fl">43</span>, <span class="fl">28</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">set_sizes</span><span class="op">$</span><span class="va">text</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/format.html" class="external-link">format</a></span><span class="op">(</span><span class="va">set_sizes</span><span class="op">$</span><span class="va">size</span>, nsmall <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>, <span class="st">"%"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">access_sets</span><span class="op">$</span><span class="va">text</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">access_sets</span><span class="op">$</span><span class="va">size</span>, <span class="st">"%"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">wjp_upset</span><span class="op">(</span></span></span>
-<span class="r-in"><span>  <span class="va">needs</span>,</span></span>
+<span class="r-in"><span>  <span class="va">access</span>,</span></span>
 <span class="r-in"><span>  intersections <span class="op">=</span> <span class="st">"combination"</span>,</span></span>
-<span class="r-in"><span>  sets          <span class="op">=</span> <span class="va">set_sizes</span>,</span></span>
-<span class="r-in"><span>  target        <span class="op">=</span> <span class="st">"value"</span>,</span></span>
+<span class="r-in"><span>  sets          <span class="op">=</span> <span class="va">access_sets</span>,</span></span>
+<span class="r-in"><span>  target        <span class="op">=</span> <span class="st">"people"</span>,</span></span>
 <span class="r-in"><span>  labels        <span class="op">=</span> <span class="st">"text"</span>,</span></span>
 <span class="r-in"><span>  set_target    <span class="op">=</span> <span class="st">"size"</span>,</span></span>
 <span class="r-in"><span>  set_labels    <span class="op">=</span> <span class="st">"text"</span>,</span></span>
-<span class="r-in"><span>  bar_color     <span class="op">=</span> <span class="st">"#575796"</span>,</span></span>
-<span class="r-in"><span>  y_title       <span class="op">=</span> <span class="st">"% of people within\nthe justice gap"</span></span></span>
+<span class="r-in"><span>  bar_color     <span class="op">=</span> <span class="st">"#2894AA"</span>,</span></span>
+<span class="r-in"><span>  dot_colors    <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#1A1A1A"</span>, <span class="st">"#DDEEEF"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  label_angle   <span class="op">=</span> <span class="fl">0</span>,</span></span>
+<span class="r-in"><span>  width         <span class="op">=</span> <span class="fl">576</span>,</span></span>
+<span class="r-in"><span>  height        <span class="op">=</span> <span class="fl">432</span>,</span></span>
+<span class="r-in"><span>  set_width_ratio <span class="op">=</span> <span class="fl">0.25</span>,</span></span>
+<span class="r-in"><span>  bar_ratio     <span class="op">=</span> <span class="fl">0.62</span>,</span></span>
+<span class="r-in"><span>  label_gap     <span class="op">=</span> <span class="fl">8</span>,</span></span>
+<span class="r-in"><span>  y_title       <span class="op">=</span> <span class="st">"% reporting each combination"</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="wjp_upset-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
