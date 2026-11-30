@@ -87,6 +87,16 @@
 #'   source   = "QRQ"
 #' )
 #'
+#' @section Example charts:
+#' Upright radar chart comparing fictional confidence estimates across
+#' criminal justice system statements, using WJP colors and typography.
+#'
+#' A single-series version with the same dimensions, labeled Country A.
+#'
+#' \figure{wjp_radar_country_a.png}{options: style='width:100\%' alt='Upright WJP-style radar chart showing one series labeled Country A across five justice system statements.'}
+#'
+#' \figure{wjp_radar_confidence.png}{options: style='width:100\%' alt='Upright WJP-style radar chart comparing confidence estimates across five justice system statements.'}
+#'
 
 
 wjp_radar <- function(
@@ -299,6 +309,7 @@ wjp_radar <- function(
       family     = wjp_font_family(),
       fontface   = "plain",
       color      = "#524F4C",
+      size       = 4.8,
       show.legend = FALSE
     ) +
 
@@ -326,6 +337,7 @@ wjp_radar <- function(
           label = axis_labels,
           family      = wjp_font_family(),
           fontface    = "plain",
+          size        = 4.8,
           fill        = NA,
           label.color = NA,
           show.legend = FALSE
@@ -337,6 +349,7 @@ wjp_radar <- function(
           label = axis_labels,
           family   = wjp_font_family(),
           fontface = "plain",
+          size     = 4.8,
           show.legend = FALSE
         )
       }
@@ -372,7 +385,7 @@ wjp_radar <- function(
       panel.background   = element_blank(),
       plot.background    = element_blank()
     ) +
-    wjp_legend_theme(show_legend)
+    wjp_legend_theme(show_legend, text_size = 13)
 
   return(radar)
 

@@ -25,13 +25,19 @@
 #' @param labels String. Column name of the variable containing the labels to display
 #'   inside the segments. Default is `NULL` (no labels).
 #' @param crop Numeric vector with the space to crop from the Top, Right, Bottom, and
-#'   Left margins, respectively. Default is `c(-10, 0, 0, -8)`.
+#'   Left margins, respectively. Default is `c(0, 0, 0, 0)`.
 #' @param ptheme ggplot theme to apply. Default is [WJP_theme()].
 #' @param show_legend Logical. If `TRUE`, displays a horizontal legend above the
 #'   chart using the segment categories. Default is `FALSE`.
 #'
 #' @return A ggplot object representing the gauge chart.
 #' @export
+#'
+#' @section Example charts:
+#' This front-facing semicircular gauge preserves the category order and uses
+#' WJP colors and typography.
+#'
+#' \figure{wjp_gauge_forward.png}{options: style='width:100\%' alt='Upright semicircular WJP-style gauge chart with four labeled segments.'}
 #'
 #' @examples
 #' library(dplyr)
@@ -82,7 +88,7 @@ wjp_gauge <- function(
     cvec           = NULL,
     factor_order   = NULL,
     labels         = NULL,
-    crop           = c(-10,0,0,-8),
+    crop           = c(0, 0, 0, 0),
     ptheme         = WJP_theme(),
     show_legend    = FALSE
 ){
@@ -196,7 +202,9 @@ wjp_gauge <- function(
     scale_x_continuous(limits = c(0, 2)) +
     scale_y_continuous(limits = c(0, 100)) +
     scale_fill_manual(values = cvec, breaks = legend_breaks, name = NULL) +
-    coord_polar(theta = "y", start = pi) +
+    # Keep the category order while turning the opening down for a
+    # front-facing gauge.
+    coord_polar(theta = "y", start = 3 * pi / 2) +
     ptheme +
     labs(y = "", x = "") +
     theme(
@@ -206,7 +214,7 @@ wjp_gauge <- function(
       axis.title.x       = element_blank(),
       axis.text.x        = element_blank(),
       axis.text.y        = element_blank(),
-      aspect.ratio       = 0.5
+      aspect.ratio       = 1
     ) +
     wjp_legend_theme(show_legend)
 

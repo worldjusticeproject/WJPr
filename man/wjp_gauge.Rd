@@ -11,7 +11,7 @@ wjp_gauge(
   cvec = NULL,
   factor_order = NULL,
   labels = NULL,
-  crop = c(-10, 0, 0, -8),
+  crop = c(0, 0, 0, 0),
   ptheme = WJP_theme(),
   show_legend = FALSE
 )
@@ -35,7 +35,7 @@ Default is \code{NULL} (data order).}
 inside the segments. Default is \code{NULL} (no labels).}
 
 \item{crop}{Numeric vector with the space to crop from the Top, Right, Bottom, and
-Left margins, respectively. Default is \code{c(-10, 0, 0, -8)}.}
+Left margins, respectively. Default is \code{c(0, 0, 0, 0)}.}
 
 \item{ptheme}{ggplot theme to apply. Default is \code{\link[=WJP_theme]{WJP_theme()}}.}
 
@@ -58,6 +58,14 @@ so the segments span the semicircle, and labels are hidden automatically
 for segments that are too small to hold them (below 5\% of the total).
 Use \code{factor_order} to control the drawing order of the segments.
 }
+\section{Example charts}{
+
+This front-facing semicircular gauge preserves the category order and uses
+WJP colors and typography.
+
+\figure{wjp_gauge_forward.png}{options: style='width:100\%' alt='Upright semicircular WJP-style gauge chart with four labeled segments.'}
+}
+
 \examples{
 library(dplyr)
 library(ggplot2)
