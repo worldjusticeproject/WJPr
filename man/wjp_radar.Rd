@@ -70,62 +70,34 @@ installed.
 }
 \section{Example charts}{
 
-Upright radar chart comparing fictional confidence estimates across
-criminal justice system statements, using WJP colors and typography.
+Single-series radar chart for Country A, using WJP purple and typography.
 
-A single-series version with the same dimensions, labeled Country A.
-
-\\figure{wjp_radar_country_a.png}{options: style='width:100\%' alt='Upright WJP-style radar chart showing one series labeled Country A across five justice system statements.'}
-
-\figure{wjp_radar_confidence.png}{options: style='width:100\%' alt='Upright WJP-style radar chart comparing confidence estimates across five justice system statements.'}
+\figure{wjp_radar_country_a.png}{options: style='width:100\%' alt='Upright WJP-style radar chart showing one series labeled Country A across five justice system statements.'}
 }
 
 \examples{
-library(dplyr)
-library(tidyr)
-
-# Always load the WJP fonts
+# Load WJP fonts before creating a chart
 wjp_fonts()
 
-# Opinions about authorities, by gender
-data4radar <- WJPr::gpp \%>\%
-  select(gend, starts_with("q49")) \%>\%
-  mutate(
-    gend   = as.double(unclass(gend)),
-    across(starts_with("q49"), \(x) as.double(unclass(x))),
-    gender = case_when(gend == 1 ~ "Male", gend == 2 ~ "Female"),
-    across(starts_with("q49"), \(x) case_when(x <= 2 ~ 1, x <= 99 ~ 0))
-  ) \%>\%
-  group_by(gender) \%>\%
-  summarise(across(starts_with("q49"), \(x) mean(x, na.rm = TRUE) * 100)) \%>\%
-  pivot_longer(!gender, names_to = "category", values_to = "percentage") \%>\%
-  mutate(axis_label = category)
-
-wjp_radar(
-  data4radar,
-  axis_var = "category",
-  target   = "percentage",
-  labels   = "axis_label",
-  colors   = "gender",
-  show_legend = TRUE,
-  cvec     = c("Male" = "#482d8b", "Female" = "#f26b21")
+# One fictional country across five justice-system dimensions
+data_country_a <- data.frame(
+  dimension = c("justice", "innocence", "support", "trials", "access"),
+  score = c(72, 78, 69, 75, 66),
+  label = c(
+    "Effective justice", "Presumption of innocence", "Victim support",
+    "Fair trials", "Victim access"
+  ),
+  country = "Country A"
 )
 
-# Rule of Law Index factor scores (0-1 scale) with source = "QRQ"
-data4radar_roli <- WJPr::roli \%>\%
-  filter(country == "Austria", year == 2024) \%>\%
-  select(country, f1, f2, f3, f4, f5, f6, f7, f8) \%>\%
-  pivot_longer(!country, names_to = "factor", values_to = "score") \%>\%
-  mutate(factor_label = paste("Factor", substr(factor, 2, 2)))
-
-wjp_radar(
-  data4radar_roli,
-  axis_var = "factor",
+invisible(wjp_radar(
+  data_country_a,
+  axis_var = "dimension",
   target   = "score",
-  labels   = "factor_label",
+  labels   = "label",
   colors   = "country",
-  cvec     = c("Austria" = "#482d8b"),
-  source   = "QRQ"
-)
+  cvec     = c("Country A" = "#482d8b"),
+  show_legend = TRUE
+))
 
 }
