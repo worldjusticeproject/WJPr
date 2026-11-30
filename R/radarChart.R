@@ -69,6 +69,10 @@
 #'
 #' \figure{wjp_radar_country_a.png}{options: style='width:100\%' alt='Upright WJP-style radar chart showing one series labeled Country A across five justice system statements.'}
 #'
+#' Two-series radar chart comparing Country A and Country B.
+#'
+#' \figure{wjp_radar_confidence.png}{options: style='width:100\%' alt='Upright WJP-style radar chart comparing two series labeled Country A and Country B across five justice system statements.'}
+#'
 
 wjp_radar <- function(
     data,
