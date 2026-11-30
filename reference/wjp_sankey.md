@@ -262,4 +262,52 @@ canvas of `width` by `flow_top + flow_height + flow_bottom` points, so
 [`wjp_save()`](https://worldjusticeproject.github.io/WJPr/reference/wjp_save.md)
 writes it at that exact size.
 
+## Example charts
+
+Justice outcomes flow from fictional issue types through resolution
+processes to outcomes.
+
+![Justice outcomes Sankey showing fictional issue types flowing through
+resolution processes to
+outcomes.](figures/wjp_sankey_justice_outcomes.png)
+
 ## Examples
+
+``` r
+# Always load the WJP fonts
+wjp_fonts()
+
+# Pathways to accessing an adviser (fictional data)
+pathways <- data.frame(
+  column  = c(1, 1, 2, 2, 2, 2, 3, 3, 3),
+  node    = c("contacted", "not_contacted", "appropriate", "non_appropriate",
+              "needed_no", "no_need", "access", "no_access", "excluded"),
+  value   = c(30, 70, 22, 8, 40, 30, 31, 69, 30),
+  parent  = c(NA, NA, "contacted", "contacted", "not_contacted", "not_contacted",
+              NA, NA, NA),
+  outcome = c(NA, NA, "access", "no_access", "no_access", "excluded", NA, NA, NA),
+  label   = c("Contacted an adviser:", "Did not contact an adviser:",
+              "Appropriate adviser:", "Non-appropriate adviser:",
+              "Needed but did not have\naccess to an adviser:",
+              "Did not need an adviser:", "Had access:", "Had no access:",
+              "Did not need an adviser:"),
+  note    = c(rep(NA, 8), "of all respondents")
+)
+pathways$text <- paste0(pathways$value, "%")
+
+wjp_sankey(
+  pathways,
+  column       = "column",
+  node         = "node",
+  target       = "value",
+  value_labels = "text",
+  parent       = "parent",
+  outcome      = "outcome",
+  labels       = "label",
+  notes        = "note",
+  headers      = c("Contacted\nan adviser", "Type of adviser or\nreason for no contact",
+                   "Access among those\nwho needed assistance"),
+  colors       = c(access = "#575796", no_access = "#A8A8C8", excluded = "#C4C8C8"),
+  value_colors = c(excluded = "#7D7DA8")
+)
+```
