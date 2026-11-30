@@ -202,7 +202,7 @@ wjp_upset(
   dot_colors    = c("#1A1A1A", "#E5E8E8"),
   label_angle   = 0,
   width         = 576,
-  height        = 324,
+  height        = 270,
   set_width_ratio = 0.25,
   bar_ratio     = 0.50,
   label_gap     = 8,
@@ -215,7 +215,8 @@ wjp_upset(
   ggplot2::theme(
     plot.title = ggplot2::element_text(size = 18, face = "bold"),
     plot.subtitle = ggplot2::element_text(size = 10, colour = "#555659"),
-    plot.title.position = "plot"
+    plot.title.position = "plot",
+    plot.margin = ggplot2::margin(t = 6, unit = "pt")
   )
 
 }

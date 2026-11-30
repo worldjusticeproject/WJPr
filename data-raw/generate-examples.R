@@ -613,7 +613,7 @@ plot_upset <- wjp_upset(
   data_upset, intersections = "combination", sets = data_upset_sets,
   target = "people", labels = "text", set_target = "size", set_labels = "text",
   bar_color = "#482d8b", dot_colors = c("#1A1A1A", "#E5E8E8"),
-  label_angle = 0, width = 576, height = 324, set_width_ratio = 0.25,
+  label_angle = 0, width = 576, height = 270, set_width_ratio = 0.25,
   bar_ratio = 0.50, label_gap = 8,
   y_title = "% reporting each combination"
 ) +
@@ -624,7 +624,8 @@ plot_upset <- wjp_upset(
   ggplot2::theme(
     plot.title = ggplot2::element_text(size = 18, face = "bold"),
     plot.subtitle = ggplot2::element_text(size = 10, colour = "#555659"),
-    plot.title.position = "plot"
+    plot.title.position = "plot",
+    plot.margin = ggplot2::margin(t = 6, unit = "pt")
   )
 
 save_example(plot_upset, "upset", width = 8, height = 4.5)
