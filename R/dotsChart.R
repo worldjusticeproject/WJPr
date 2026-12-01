@@ -65,7 +65,7 @@
 #'
 #' \figure{wjp_dots_value_labels.png}{options: style='width:100\%' alt='Dots chart with percentage labels below each row and country names labeled on the first row.'}
 #'
-#' \figure{wjp_dots_confidence_intervals.png}{options: style='width:100\%' alt='Dots chart comparing two countries with 95% confidence intervals and country names on the first row.'}
+#' \figure{wjp_dots_confidence_intervals.png}{options: style='width:100\%' alt='Dots chart comparing two countries with 95\\% confidence intervals and country names on the first row.'}
 #'
 #' @return A ggplot object.
 #' @export
