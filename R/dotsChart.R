@@ -140,7 +140,7 @@
 #' ) +
 #'   ggplot2::labs(
 #'     title = "Trust estimates by country and gender",
-#'     subtitle = "Points show estimates; whiskers show 95% confidence intervals"
+#'     subtitle = "Points show estimates; whiskers show 95\\% confidence intervals"
 #'   ))
 #'
 #' # With value labels spread horizontally to avoid collisions
