@@ -6,7 +6,7 @@
 #' `wjp_dots()` takes a data frame with long-format data and returns a ggplot
 #' object with a dots chart following WJP style guidelines. Dots charts compare
 #' multiple variables (rows) across groups (colors) on a horizontal 0-100
-#' percentage scale, with an alternating strip background.
+#' percentage scale, with an alternating light strip background.
 #'
 #' @details
 #' The function expects long-format data with one row per `grouping`
@@ -14,7 +14,9 @@
 #' normal-approximation confidence interval around each dot, set
 #' `draw_ci = TRUE` and supply per-row standard deviations (`sd`) and sample
 #' sizes (`sample_size`). Per-group opacities (`opacities`) and point shapes
-#' (`shapes`) can be supplied to distinguish groups beyond color.
+#' (`shapes`) can be supplied to distinguish groups beyond color. When a row
+#' contains multiple groups, their dots share the category row. Confidence
+#' interval whiskers align with their dots when confidence intervals are shown.
 #'
 #' @param data Data frame containing the data to plot.
 #' @param target String. Column name of the variable that supplies the values to plot.
@@ -55,6 +57,16 @@
 #' @param show_legend Logical. If `TRUE`, displays a horizontal color legend above
 #'   the chart. Default is `FALSE`.
 #'
+#' @section Example charts:
+#' These PNGs show the basic comparison, value labels, and confidence interval
+#' options using the WJP palette and typography.
+#'
+#' \figure{wjp_dots_basic.png}{options: style='width:100\%' alt='Dots chart comparing trust across institutions and three illustrative countries, with country names labeled on the first row.'}
+#'
+#' \figure{wjp_dots_value_labels.png}{options: style='width:100\%' alt='Dots chart with percentage labels below each row and country names labeled on the first row.'}
+#'
+#' \figure{wjp_dots_confidence_intervals.png}{options: style='width:100\%' alt='Dots chart comparing two countries with 95% confidence intervals and country names on the first row.'}
+#'
 #' @return A ggplot object.
 #' @export
 #'
@@ -84,7 +96,7 @@
 #'     )
 #'   )
 #'
-#' wjp_dots(
+#' invisible(wjp_dots(
 #'   data4dots,
 #'   target   = "percentage",
 #'   grouping = "institution",
@@ -93,7 +105,11 @@
 #'                "Narnia"    = "#2894aa",
 #'                "Neverland" = "#f26b21"),
 #'   show_legend = TRUE
-#' )
+#' ) +
+#'   ggplot2::labs(
+#'     title = "Trust in public institutions",
+#'     subtitle = "Illustrative share of respondents expressing trust"
+#'   ))
 #'
 #' # With 95% confidence intervals from sd and sample size
 #' data4dots_ci <- WJPr::gpp %>%
@@ -112,7 +128,7 @@
 #'     .groups = "drop"
 #'   )
 #'
-#' wjp_dots(
+#' invisible(wjp_dots(
 #'   data4dots_ci,
 #'   target      = "mean",
 #'   grouping    = "country",
@@ -121,16 +137,24 @@
 #'   draw_ci     = TRUE,
 #'   sd          = "sd",
 #'   sample_size = "n"
-#' )
+#' ) +
+#'   ggplot2::labs(
+#'     title = "Trust estimates by country and gender",
+#'     subtitle = "Points show estimates; whiskers show 95% confidence intervals"
+#'   ))
 #'
 #' # With value labels spread horizontally to avoid collisions
-#' wjp_dots(
+#' invisible(wjp_dots(
 #'   data4dots,
 #'   target      = "percentage",
 #'   grouping    = "institution",
 #'   colors      = "country",
 #'   show_labels = TRUE
-#' )
+#' ) +
+#'   ggplot2::labs(
+#'     title = "Trust in public institutions",
+#'     subtitle = "Percentage labels are separated to remain readable"
+#'   ))
 #'
 wjp_dots <- function(
     data,
@@ -263,7 +287,7 @@ wjp_dots <- function(
                     group = xposition,
                     fill  = fill),
                 show.legend = FALSE) +
-    scale_fill_manual(values = c("grey"  = "#EBEBEB",
+    scale_fill_manual(values = c("grey"  = "#F4F4F4",
                                  "white" = bgcolor),
                       na.value = NA,
                       guide    = "none")
@@ -297,9 +321,8 @@ wjp_dots <- function(
   plt <- plt +
     geom_point(data        = data,
                mapping     = point_aes,
-               fill        = NA,
-               size        = 4,
-               stroke      = if (diffShp) 2 else 0.5,
+               size        = 6,
+               stroke      = 0.8,
                show.legend = show_legend)
 
   if (diffShp) {
@@ -324,7 +347,7 @@ wjp_dots <- function(
                       label = label_var,
                       color = colors_var),
         nudge_x     = label_offset,
-        size        = 3.514598,
+        size        = 5.2,
         fontface    = "bold",
         family      = wjp_font_family(),
         show.legend = FALSE
@@ -356,7 +379,11 @@ wjp_dots <- function(
           panel.background   = element_blank(),
           panel.ontop        = TRUE,
           axis.text.y        = element_text(color = "#524F4C",
-                                            hjust = 0)) +
+                                            size = 14,
+                                            hjust = 0),
+          axis.text.x        = element_text(size = 14),
+          legend.text        = element_text(size = 14),
+          plot.margin        = margin(t = 12, r = 18, b = 12, l = 48)) +
     legend_theme
 
   plt <- wjp_apply_ptheme(plt, ptheme)

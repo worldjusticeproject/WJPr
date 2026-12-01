@@ -93,7 +93,7 @@ A ggplot object.
 \code{wjp_dots()} takes a data frame with long-format data and returns a ggplot
 object with a dots chart following WJP style guidelines. Dots charts compare
 multiple variables (rows) across groups (colors) on a horizontal 0-100
-percentage scale, with an alternating strip background.
+percentage scale, with an alternating light strip background.
 }
 \details{
 The function expects long-format data with one row per \code{grouping}
@@ -101,7 +101,20 @@ The function expects long-format data with one row per \code{grouping}
 normal-approximation confidence interval around each dot, set
 \code{draw_ci = TRUE} and supply per-row standard deviations (\code{sd}) and sample
 sizes (\code{sample_size}). Per-group opacities (\code{opacities}) and point shapes
-(\code{shapes}) can be supplied to distinguish groups beyond color.
+(\code{shapes}) can be supplied to distinguish groups beyond color. When a row
+contains multiple groups, their dots share the category row. Confidence
+interval whiskers align with their dots when confidence intervals are shown.
+}
+\section{Example charts}{
+
+These PNGs show the basic comparison, value labels, and confidence interval
+options using the WJP palette and typography.
+
+\figure{wjp_dots_basic.png}{options: style='width:100\%' alt='Dots chart comparing trust across institutions and three illustrative countries, with country names labeled on the first row.'}
+
+\figure{wjp_dots_value_labels.png}{options: style='width:100\%' alt='Dots chart with percentage labels below each row and country names labeled on the first row.'}
+
+\figure{wjp_dots_confidence_intervals.png}{options: style='width:100\%' alt='Dots chart comparing two countries with 95% confidence intervals and country names on the first row.'}
 }
 \examples{
 library(dplyr)
@@ -129,7 +142,7 @@ data4dots <- WJPr::gpp \%>\%
     )
   )
 
-wjp_dots(
+invisible(wjp_dots(
   data4dots,
   target   = "percentage",
   grouping = "institution",
@@ -138,7 +151,11 @@ wjp_dots(
                "Narnia"    = "#2894aa",
                "Neverland" = "#f26b21"),
   show_legend = TRUE
-)
+) +
+  ggplot2::labs(
+    title = "Trust in public institutions",
+    subtitle = "Illustrative share of respondents expressing trust"
+  ))
 
 # With 95\% confidence intervals from sd and sample size
 data4dots_ci <- WJPr::gpp \%>\%
@@ -157,7 +174,7 @@ data4dots_ci <- WJPr::gpp \%>\%
     .groups = "drop"
   )
 
-wjp_dots(
+invisible(wjp_dots(
   data4dots_ci,
   target      = "mean",
   grouping    = "country",
@@ -166,15 +183,23 @@ wjp_dots(
   draw_ci     = TRUE,
   sd          = "sd",
   sample_size = "n"
-)
+) +
+  ggplot2::labs(
+    title = "Trust estimates by country and gender",
+    subtitle = "Points show estimates; whiskers show 95% confidence intervals"
+  ))
 
 # With value labels spread horizontally to avoid collisions
-wjp_dots(
+invisible(wjp_dots(
   data4dots,
   target      = "percentage",
   grouping    = "institution",
   colors      = "country",
   show_labels = TRUE
-)
+) +
+  ggplot2::labs(
+    title = "Trust in public institutions",
+    subtitle = "Percentage labels are separated to remain readable"
+  ))
 
 }
