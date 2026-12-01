@@ -65,6 +65,14 @@ so the value labels can be placed just outside each endpoint; numbers
 stored as text (e.g., \code{"2019"}) are converted automatically. When labels
 overlap, set \code{repel = TRUE} (requires the ggrepel package).
 }
+\section{Example charts}{
+These examples use larger endpoint labels, direct series names, and WJP
+colors to make changes between two time points easier to compare.
+
+\figure{wjp_slope_two_series.png}{options: style='width:100\%' alt='Slope chart comparing two fictional institutions across two years, with direct endpoint labels.'}
+
+\figure{wjp_slope_four_series.png}{options: style='width:100\%' alt='Slope chart comparing four fictional regions across two years, with clear direct labels at both endpoints.'}
+}
 \examples{
 library(dplyr)
 
@@ -84,7 +92,7 @@ data4slopes <- WJPr::gpp \%>\%
   summarise(trust = mean(trust, na.rm = TRUE) * 100, .groups = "drop") \%>\%
   mutate(value_label = paste0(round(trust, 0), "\%"))
 
-wjp_slope(
+invisible(wjp_slope(
   data4slopes,
   target   = "trust",
   grouping = "year",
@@ -93,15 +101,15 @@ wjp_slope(
   cvec     = c("Male" = "#482d8b", "Female" = "#f26b21"),
   repel    = TRUE,
   show_legend = TRUE
-)
+))
 
 # Minimal call: colors default to the WJP palette
-wjp_slope(
+invisible(wjp_slope(
   data4slopes,
   target   = "trust",
   grouping = "year",
   colors   = "gender",
   labels   = "value_label"
-)
+))
 
 }

@@ -35,6 +35,14 @@
 #' @param show_legend Logical. If `TRUE`, displays a horizontal series legend above
 #'   the chart when `colors` is supplied. Default is `FALSE`.
 #'
+#' @section Example charts:
+#' These examples use larger endpoint labels, direct series names, and WJP
+#' colors to make changes between two time points easier to compare.
+#'
+#' \figure{wjp_slope_two_series.png}{options: style='width:100\%' alt='Slope chart comparing two fictional institutions across two years, with direct endpoint labels.'}
+#'
+#' \figure{wjp_slope_four_series.png}{options: style='width:100\%' alt='Slope chart comparing four fictional regions across two years, with clear direct labels at both endpoints.'}
+#'
 #' @return A ggplot object.
 #' @export
 #'
@@ -57,7 +65,7 @@
 #'   summarise(trust = mean(trust, na.rm = TRUE) * 100, .groups = "drop") %>%
 #'   mutate(value_label = paste0(round(trust, 0), "%"))
 #'
-#' wjp_slope(
+#' invisible(wjp_slope(
 #'   data4slopes,
 #'   target   = "trust",
 #'   grouping = "year",
@@ -66,16 +74,16 @@
 #'   cvec     = c("Male" = "#482d8b", "Female" = "#f26b21"),
 #'   repel    = TRUE,
 #'   show_legend = TRUE
-#' )
+#' ))
 #'
 #' # Minimal call: colors default to the WJP palette
-#' wjp_slope(
+#' invisible(wjp_slope(
 #'   data4slopes,
 #'   target   = "trust",
 #'   grouping = "year",
 #'   colors   = "gender",
 #'   labels   = "value_label"
-#' )
+#' ))
 #'
 wjp_slope <- function(
     data,
@@ -167,9 +175,9 @@ wjp_slope <- function(
                     color = colors_var,
                     label = labels_var,
                     group = group_var)) +
-    geom_point(size = 2,
+    geom_point(size = 3.5,
                show.legend = show_color_legend) +
-    geom_line(linewidth    = 1,
+    geom_line(linewidth    = 1.15,
               show.legend  = show_color_legend)
 
   if (isFALSE(repel)) {
@@ -181,7 +189,7 @@ wjp_slope <- function(
                     label   = labels_var),
                 family      = wjp_font_family(),
                 fontface    = "bold",
-                size        = 3.514598,
+                size        = 5,
                 show.legend = FALSE)
 
   } else {
@@ -198,7 +206,7 @@ wjp_slope <- function(
                                              label = labels_var),
                                family      = wjp_font_family(),
                                fontface    = "bold",
-                               size        = 3.514598,
+                               size        = 5,
                                show.legend = FALSE,
 
                                # Additional options from ggrepel package:
@@ -232,16 +240,19 @@ wjp_slope <- function(
     ) +
     ptheme +
     theme(
-      panel.grid.major.x = element_line(color     = "#ACA8AC",
+      panel.grid.major.x = element_line(color     = "#D5D3D5",
                                         linetype  = "solid",
-                                        linewidth = 0.75),
+                                        linewidth = 0.5),
       panel.grid.major.y = element_blank(),
       axis.line.y        = element_blank(),
       axis.title.x       = element_blank(),
       axis.title.y       = element_blank(),
       axis.line.x        = element_blank(),
       axis.ticks.x       = element_blank(),
-      axis.text.y        = element_blank()
+      axis.text.y        = element_blank(),
+      axis.text.x        = element_text(size = 14),
+      legend.text        = element_text(size = 14),
+      plot.margin        = margin(t = 16, r = 28, b = 14, l = 28)
     ) +
     legend_theme
 
