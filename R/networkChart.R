@@ -78,6 +78,9 @@
 #' @param ptheme ggplot theme to apply. Default is [WJP_theme()].
 #'
 #' @return A ggplot object.
+#' @section Example chart:
+#' The image below shows the co-occurrence example with the default label size.
+#' \figure{example-network.png}{options: style='width:100\%' alt='WJP network chart with readable labels for five justice problem categories'}
 #' @export
 #'
 #' @examples
@@ -98,7 +101,7 @@
 #'   lift = c(1.7, 2.1, 2.8, 1.9, 2.4, 2.2)
 #' )
 #'
-#' wjp_network(
+#' network_plot <- wjp_network(
 #'   nodes, edges,
 #'   labels       = "name",
 #'   ids          = "problem",

@@ -85,7 +85,7 @@ the edge widths. Default is \code{0.8}.}
 \item{border_width}{Numeric. Width of the node outlines, in points.
 Default is \code{0.9}.}
 
-\item{label_size}{Numeric. Size of the node text, in points. Default is \code{8}.}
+\item{label_size}{Numeric. Size of the node text, in points. Default is \code{10}.}
 
 \item{label_fontface}{String. Font face of the node text. Default is
 \code{"bold"}. Weight faces such as \code{"semibold"} are accepted (see \code{\link[=wjp_fonts]{wjp_fonts()}}).}
@@ -139,6 +139,10 @@ the nodes.
 Node names can contain line breaks (\code{"\\n"}); use \code{ids} when the names drawn
 differ from the identifiers used in \code{edges}.
 }
+\section{Example chart}{
+The image below shows the co-occurrence example with the default label size.
+\figure{example-network.png}{options: style='width:100\%' alt='WJP network chart with readable labels for five justice problem categories'}
+}
 \examples{
 # Always load the WJP fonts
 wjp_fonts()
@@ -157,7 +161,7 @@ edges <- data.frame(
   lift = c(1.7, 2.1, 2.8, 1.9, 2.4, 2.2)
 )
 
-wjp_network(
+network_plot <- wjp_network(
   nodes, edges,
   labels       = "name",
   ids          = "problem",
