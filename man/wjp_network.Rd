@@ -25,7 +25,7 @@ wjp_network(
   edge_gamma = 0.8,
   border_color = "#2C3E50",
   border_width = 0.9,
-  label_size = 8,
+  label_size = 10,
   label_fontface = "bold",
   label_colour = "auto",
   label_lineheight = 1.15,

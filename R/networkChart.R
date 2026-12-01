@@ -64,7 +64,7 @@
 #'   `"#2C3E50"`; `NA` removes them.
 #' @param border_width Numeric. Width of the node outlines, in points.
 #'   Default is `0.9`.
-#' @param label_size Numeric. Size of the node text, in points. Default is `8`.
+#' @param label_size Numeric. Size of the node text, in points. Default is `10`.
 #' @param label_fontface String. Font face of the node text. Default is
 #'   `"bold"`. Weight faces such as `"semibold"` are accepted (see [wjp_fonts()]).
 #' @param label_colour String. Color of the node text, or `"auto"` (default)
@@ -127,7 +127,7 @@ wjp_network <- function(
     edge_gamma       = 0.8,
     border_color     = "#2C3E50",
     border_width     = 0.9,
-    label_size       = 8,
+    label_size       = 10,
     label_fontface   = "bold",
     label_colour     = "auto",
     label_lineheight = 1.15,
