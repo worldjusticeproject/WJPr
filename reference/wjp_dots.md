@@ -165,36 +165,95 @@ row.](figures/wjp_dots_basic.png)
 ![Dots chart with percentage labels below each row and country names
 labeled on the first row.](figures/wjp_dots_value_labels.png)
 
-![Dots chart comparing two countries with 95 % confidence intervals and
+![Dots chart comparing two countries with 95% confidence intervals and
 country names on the first
-row.](figures/wjp_dots_confidence_intervals.png) library(dplyr)
-library(tidyr)# Always load the WJP fonts wjp_fonts()# Percentage of
-people that trust their institutions, by country data4dots \<- WJPr::gpp
-%\>% select(country, q1a, q1b, q1c, q1d) %\>% mutate( across(!country,
-\\x) as.double(unclass(x))), across(!country, \\x) case_when(x \<= 2 ~
-1, x \<= 4 ~ 0)) ) %\>% group_by(country) %\>%
-summarise(across(everything(), \\x) mean(x, na.rm = TRUE) \* 100)) %\>%
-pivot_longer(!country, names_to = "variable", values_to = "percentage")
-%\>% mutate( institution = case_when( variable == "q1a" ~ "Institution
-A", variable == "q1b" ~ "Institution B", variable == "q1c" ~
-"Institution C", variable == "q1d" ~ "Institution D" )
-)invisible(wjp_dots( data4dots, target = "percentage", grouping =
-"institution", colors = "country", cvec = c("Atlantis" = "#482d8b",
-"Narnia" = "#2894aa", "Neverland" = "#f26b21"), show_legend = TRUE ) +
-ggplot2::labs( title = "Trust in public institutions", subtitle =
-"Illustrative share of respondents expressing trust" ))# With 95%
-confidence intervals from sd and sample size data4dots_ci \<- WJPr::gpp
-%\>% filter(year == 2022) %\>% mutate( q1a = as.double(unclass(q1a)),
-gend = as.double(unclass(gend)), trust = case_when(q1a \<= 2 ~ 100, q1a
-\<= 4 ~ 0), gender = case_when(gend == 1 ~ "Male", gend == 2 ~ "Female")
-) %\>% group_by(country, gender) %\>% summarise( mean = mean(trust,
-na.rm = TRUE), sd = sd(trust, na.rm = TRUE), n = sum(!is.na(trust)),
-.groups = "drop" )invisible(wjp_dots( data4dots_ci, target = "mean",
-grouping = "country", colors = "gender", cvec = c("Male" = "#482d8b",
-"Female" = "#f26b21"), draw_ci = TRUE, sd = "sd", sample_size = "n" ) +
-ggplot2::labs( title = "Trust estimates by country and gender", subtitle
-= "Points show estimates; whiskers show 95 ))# With value labels spread
-horizontally to avoid collisions invisible(wjp_dots( data4dots, target =
-"percentage", grouping = "institution", colors = "country", show_labels
-= TRUE ) + ggplot2::labs( title = "Trust in public institutions",
-subtitle = "Percentage labels are separated to remain readable" ))
+row.](figures/wjp_dots_confidence_intervals.png)
+
+## Examples
+
+``` r
+library(dplyr)
+library(tidyr)
+
+# Always load the WJP fonts
+wjp_fonts()
+
+# Percentage of people that trust their institutions, by country
+data4dots <- WJPr::gpp %>%
+  select(country, q1a, q1b, q1c, q1d) %>%
+  mutate(
+    across(!country, \(x) as.double(unclass(x))),
+    across(!country, \(x) case_when(x <= 2 ~ 1, x <= 4 ~ 0))
+  ) %>%
+  group_by(country) %>%
+  summarise(across(everything(), \(x) mean(x, na.rm = TRUE) * 100)) %>%
+  pivot_longer(!country, names_to = "variable", values_to = "percentage") %>%
+  mutate(
+    institution = case_when(
+      variable == "q1a" ~ "Institution A",
+      variable == "q1b" ~ "Institution B",
+      variable == "q1c" ~ "Institution C",
+      variable == "q1d" ~ "Institution D"
+    )
+  )
+
+invisible(wjp_dots(
+  data4dots,
+  target   = "percentage",
+  grouping = "institution",
+  colors   = "country",
+  cvec     = c("Atlantis"  = "#482d8b",
+               "Narnia"    = "#2894aa",
+               "Neverland" = "#f26b21"),
+  show_legend = TRUE
+) +
+  ggplot2::labs(
+    title = "Trust in public institutions",
+    subtitle = "Illustrative share of respondents expressing trust"
+  ))
+
+# With 95% confidence intervals from sd and sample size
+data4dots_ci <- WJPr::gpp %>%
+  filter(year == 2022) %>%
+  mutate(
+    q1a    = as.double(unclass(q1a)),
+    gend   = as.double(unclass(gend)),
+    trust  = case_when(q1a <= 2 ~ 100, q1a <= 4 ~ 0),
+    gender = case_when(gend == 1 ~ "Male", gend == 2 ~ "Female")
+  ) %>%
+  group_by(country, gender) %>%
+  summarise(
+    mean = mean(trust, na.rm = TRUE),
+    sd   = sd(trust, na.rm = TRUE),
+    n    = sum(!is.na(trust)),
+    .groups = "drop"
+  )
+
+invisible(wjp_dots(
+  data4dots_ci,
+  target      = "mean",
+  grouping    = "country",
+  colors      = "gender",
+  cvec        = c("Male" = "#482d8b", "Female" = "#f26b21"),
+  draw_ci     = TRUE,
+  sd          = "sd",
+  sample_size = "n"
+) +
+  ggplot2::labs(
+    title = "Trust estimates by country and gender",
+    subtitle = "Points show estimates; whiskers show 95% confidence intervals"
+  ))
+
+# With value labels spread horizontally to avoid collisions
+invisible(wjp_dots(
+  data4dots,
+  target      = "percentage",
+  grouping    = "institution",
+  colors      = "country",
+  show_labels = TRUE
+) +
+  ggplot2::labs(
+    title = "Trust in public institutions",
+    subtitle = "Percentage labels are separated to remain readable"
+  ))
+```
