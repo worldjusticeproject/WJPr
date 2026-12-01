@@ -235,7 +235,7 @@ Default is <code>0.9</code>.</p></dd>
 
 
 <dt id="arg-label-size">label_size<a class="anchor" aria-label="anchor" href="#arg-label-size"></a></dt>
-<dd><p>Numeric. Size of the node text, in points. Default is <code>8</code>.</p></dd>
+<dd><p>Numeric. Size of the node text, in points. Default is <code>10</code>.</p></dd>
 
 
 <dt id="arg-label-fontface">label_fontface<a class="anchor" aria-label="anchor" href="#arg-label-fontface"></a></dt>
@@ -292,6 +292,11 @@ the nodes.</p>
 <p>Node names can contain line breaks (<code>"\n"</code>); use <code>ids</code> when the names drawn
 differ from the identifiers used in <code>edges</code>.</p>
     </div>
+    <div class="section level2">
+    <h2 id="example-chart">Example chart<a class="anchor" aria-label="anchor" href="#example-chart"></a></h2>
+    <p>The image below shows the co-occurrence example with the default label size.
+<img src="figures/example-network.png" style="width:100%" alt="WJP network chart with readable labels for five justice problem categories"></p>
+    </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
@@ -312,14 +317,13 @@ differ from the identifiers used in <code>edges</code>.</p>
 <span class="r-in"><span>  lift <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1.7</span>, <span class="fl">2.1</span>, <span class="fl">2.8</span>, <span class="fl">1.9</span>, <span class="fl">2.4</span>, <span class="fl">2.2</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu">wjp_network</span><span class="op">(</span></span></span>
+<span class="r-in"><span><span class="va">network_plot</span> <span class="op">&lt;-</span> <span class="fu">wjp_network</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  <span class="va">nodes</span>, <span class="va">edges</span>,</span></span>
 <span class="r-in"><span>  labels       <span class="op">=</span> <span class="st">"name"</span>,</span></span>
 <span class="r-in"><span>  ids          <span class="op">=</span> <span class="st">"problem"</span>,</span></span>
 <span class="r-in"><span>  value_labels <span class="op">=</span> <span class="st">"share"</span>,</span></span>
 <span class="r-in"><span>  weight       <span class="op">=</span> <span class="st">"lift"</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="wjp_network-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

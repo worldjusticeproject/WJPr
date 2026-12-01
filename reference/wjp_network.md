@@ -131,7 +131,7 @@ wjp_network(
 
 - label_size:
 
-  Numeric. Size of the node text, in points. Default is `8`.
+  Numeric. Size of the node text, in points. Default is `10`.
 
 - label_fontface:
 
@@ -193,6 +193,12 @@ nodes.
 Node names can contain line breaks (`"\n"`); use `ids` when the names
 drawn differ from the identifiers used in `edges`.
 
+## Example chart
+
+The image below shows the co-occurrence example with the default label
+size. ![WJP network chart with readable labels for five justice problem
+categories](figures/example-network.png)
+
 ## Examples
 
 ``` r
@@ -213,12 +219,11 @@ edges <- data.frame(
   lift = c(1.7, 2.1, 2.8, 1.9, 2.4, 2.2)
 )
 
-wjp_network(
+network_plot <- wjp_network(
   nodes, edges,
   labels       = "name",
   ids          = "problem",
   value_labels = "share",
   weight       = "lift"
 )
-
 ```
