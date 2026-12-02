@@ -61,7 +61,7 @@ wjp_check_deps()
 #>   ggrepel      [OK] v0.9.8                Non-overlapping labels (wjp_lines, wjp_slope)
 #>   ggh4x        [OK] v0.3.1                Minor axis ticks (wjp_lines custom.axis)
 #>   systemfonts  [OK] v1.3.4                Label width measurement (spread_labels_x)
-#>   haven        [OK] v2.5.5                Reading Stata/SPSS files
+#>   haven        [OK] v2.6.0                Reading Stata/SPSS files
 #> 
 #> All dependencies are installed!
 #> 

@@ -62,6 +62,12 @@ A single-region distribution with the shared 0-100 score axis.
 ![Single-region WJP ridgeline chart showing a fictional score
 distribution on a 0 to 100 axis.](figures/wjp_ridgeline_one_region.png)
 
+Three regions with overlapping filled ridges, a shared score axis, and
+no vertical gridlines.
+
+![Three fictional regions shown as overlapping filled ridges on one
+shared 0 to 100 score axis.](figures/wjp_ridgeline_three_regions.png)
+
 ## Examples
 
 ``` r
