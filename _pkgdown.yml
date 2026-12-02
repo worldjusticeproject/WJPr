@@ -98,6 +98,8 @@ navbar:
         href: reference/wjp_lollipops.html
       - text: wjp_scatter()
         href: reference/wjp_scatter.html
+      - text: wjp_bump()
+        href: reference/wjp_bump.html
       - text: --------
       - text: Radial and Special
       - text: wjp_radar()
@@ -106,6 +108,8 @@ navbar:
         href: reference/wjp_rose.html
       - text: wjp_gauge()
         href: reference/wjp_gauge.html
+      - text: wjp_ridgeline()
+        href: reference/wjp_ridgeline.html
       - text: --------
       - text: Tables, Matrices and Flows
       - text: wjp_cards()
@@ -183,12 +187,14 @@ reference:
   - wjp_dumbbells
   - wjp_lollipops
   - wjp_scatter
+  - wjp_bump
 - title: Radial and Special
   desc: Functions for radial charts, rose charts, and gauges.
   contents:
   - wjp_radar
   - wjp_rose
   - wjp_gauge
+  - wjp_ridgeline
 - title: Tables, Matrices, and Flows
   desc: Functions for cards, heat maps, networks, set intersections (UpSet), and sankey diagrams.
   contents:
