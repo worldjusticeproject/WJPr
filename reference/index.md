@@ -43,6 +43,9 @@ scatter plots.
 - [`wjp_scatter()`](https://worldjusticeproject.github.io/WJPr/reference/wjp_scatter.md)
   **\[experimental\]** : Plot a Scatter Chart following WJP style
   guidelines
+- [`wjp_bump()`](https://worldjusticeproject.github.io/WJPr/reference/wjp_bump.md)
+  **\[experimental\]** : Plot a Bump Chart following WJP style
+  guidelines
 
 ## Radial and Special
 
@@ -56,6 +59,9 @@ Functions for radial charts, rose charts, and gauges.
   guidelines
 - [`wjp_gauge()`](https://worldjusticeproject.github.io/WJPr/reference/wjp_gauge.md)
   **\[experimental\]** : Plot a Gauge Chart following WJP style
+  guidelines
+- [`wjp_ridgeline()`](https://worldjusticeproject.github.io/WJPr/reference/wjp_ridgeline.md)
+  **\[experimental\]** : Plot a Ridgeline Chart following WJP style
   guidelines
 
 ## Tables, Matrices, and Flows
