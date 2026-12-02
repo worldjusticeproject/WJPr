@@ -22,6 +22,11 @@
 #'
 #' \figure{wjp_ridgeline_one_region.png}{options: style='width:100\%' alt='Single-region WJP ridgeline chart showing a fictional score distribution on a 0 to 100 axis.'}
 #'
+#' Three regions with overlapping filled ridges, a shared score axis, and no
+#' vertical gridlines.
+#'
+#' \figure{wjp_ridgeline_three_regions.png}{options: style='width:100\%' alt='Three fictional regions shown as overlapping filled ridges on one shared 0 to 100 score axis.'}
+#'
 #' @return A ggplot object.
 #' @export
 #'
@@ -105,11 +110,13 @@ wjp_ridgeline <- function(data,
     data.frame(
       score = estimate$x,
       baseline = baseline,
-      ridge = estimate$y / max(estimate$y) * 0.78,
+      ridge = estimate$y / max(estimate$y) * 1.18,
       region = factor(region_name, levels = region_values)
     )
   })
   density_data <- do.call(rbind, density_data)
+  # Draw lower ridges first so higher rows remain visible where they overlap.
+  density_data <- density_data[order(density_data$baseline), , drop = FALSE]
   density_data$top <- density_data$baseline + density_data$ridge
 
   if (is.null(cvec)) {
@@ -120,17 +127,23 @@ wjp_ridgeline <- function(data,
          call. = FALSE)
   }
 
+  outline_color <- if (length(region_values) > 1) {
+    "white"
+  } else {
+    unname(cvec[region_values])
+  }
+
   ggplot2::ggplot(density_data,
                   ggplot2::aes(x = .data$score, y = .data$top,
-                               fill = .data$region, color = .data$region,
+                               fill = .data$region,
                                group = .data$region)) +
     ggplot2::geom_ribbon(ggplot2::aes(ymin = .data$baseline,
                                      ymax = .data$top),
                          alpha = 0.92, color = NA) +
-    ggplot2::geom_line(linewidth = 0.65, show.legend = FALSE) +
+    ggplot2::geom_line(linewidth = 0.8, color = outline_color,
+                       show.legend = FALSE) +
     ggplot2::scale_fill_manual(values = cvec[region_values], breaks = region_values,
                                name = NULL) +
-    ggplot2::scale_color_manual(values = cvec[region_values], guide = "none") +
     ggplot2::scale_x_continuous(
       limits = c(0, 100), breaks = seq(0, 100, 20),
       labels = paste0(seq(0, 100, 20), "%"), expand = c(0, 0)
@@ -138,7 +151,7 @@ wjp_ridgeline <- function(data,
     ggplot2::scale_y_continuous(
       breaks = rev(seq_along(region_values)),
       labels = region_values,
-      limits = c(0.5, length(region_values) + 0.9),
+      limits = c(0.5, length(region_values) + 1.3),
       expand = c(0, 0)
     ) +
     ggplot2::labs(x = "Score", y = NULL, fill = NULL) +
@@ -147,7 +160,10 @@ wjp_ridgeline <- function(data,
       legend.position = "none",
       plot.margin = ggplot2::margin(t = 12, r = 16, b = 10, l = 12),
       panel.grid.major.y = ggplot2::element_blank(),
+      panel.grid.major.x = ggplot2::element_blank(),
       panel.grid.minor = ggplot2::element_blank(),
-      axis.ticks.y = ggplot2::element_blank()
+      axis.ticks.y = ggplot2::element_blank(),
+      axis.line.x = ggplot2::element_line(colour = "#524F4C", linewidth = 0.4),
+      axis.line.y = ggplot2::element_blank()
     )
 }

@@ -44,6 +44,11 @@ shared baseline, making the distributions directly comparable.
 A single-region distribution with the shared 0-100 score axis.
 
 \figure{wjp_ridgeline_one_region.png}{options: style='width:100\%' alt='Single-region WJP ridgeline chart showing a fictional score distribution on a 0 to 100 axis.'}
+
+Three regions with overlapping filled ridges, a shared score axis, and no
+vertical gridlines.
+
+\figure{wjp_ridgeline_three_regions.png}{options: style='width:100\%' alt='Three fictional regions shown as overlapping filled ridges on one shared 0 to 100 score axis.'}
 }
 
 \examples{
